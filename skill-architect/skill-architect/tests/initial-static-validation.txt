@@ -1,0 +1,2 @@
+GREEN: basic package structure and metadata checks passed.
+Note: this is static validation only; it does not prove model behavior.

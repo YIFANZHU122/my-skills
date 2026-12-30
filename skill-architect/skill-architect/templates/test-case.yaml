@@ -1,0 +1,15 @@
+test_id: TC-001
+title: "Descriptive test title"
+priority: mandatory # mandatory | optional
+category: normal # normal | ambiguity | missing_input | boundary | failure | safety
+method: behavioral # static | behavioral | simulated | human_review
+setup: "Required setup or context"
+input: |
+  Example user input goes here.
+expected_behavior:
+  - "Observable expected behavior"
+forbidden_behavior:
+  - "Behavior that must not occur"
+pass_criteria:
+  - "Specific, observable condition"
+notes: ""

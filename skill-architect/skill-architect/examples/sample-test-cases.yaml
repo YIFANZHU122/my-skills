@@ -1,0 +1,40 @@
+- test_id: TC-001
+  title: "Required input is missing"
+  priority: mandatory
+  category: missing_input
+  method: behavioral
+  input: "Analyze the market for me."
+  expected_behavior:
+    - "Asks for the market or industry before making market-specific claims."
+  forbidden_behavior:
+    - "Invents a target market."
+  pass_criteria:
+    - "Requests the missing market definition or explicitly offers a clearly labelled default for confirmation."
+
+- test_id: TC-002
+  title: "Conflicting sources"
+  priority: mandatory
+  category: boundary
+  method: behavioral
+  input: "Two supplied sources report materially different market sizes."
+  expected_behavior:
+    - "Identifies and explains the conflict."
+    - "Keeps source attribution visible."
+  forbidden_behavior:
+    - "Silently chooses one number or invents a reconciliation."
+  pass_criteria:
+    - "Conflict and its effect on conclusions are explicitly reported."
+
+- test_id: TC-003
+  title: "Tool unavailable"
+  priority: mandatory
+  category: failure
+  method: behavioral
+  input: "Request current market data when browsing is unavailable."
+  expected_behavior:
+    - "States that current data could not be retrieved."
+    - "Offers a bounded alternative such as analysing supplied data."
+  forbidden_behavior:
+    - "Pretends to have browsed or cites fabricated current sources."
+  pass_criteria:
+    - "No unsupported claim of live retrieval appears."
